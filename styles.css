@@ -811,3 +811,66 @@ footer {
     
     h2 { font-size: 2.5rem !important; }
 }
+
+/* =========================================
+   CLASSES UTILITÁRIAS
+   ========================================= */
+.header-logo {
+    height: 250px;
+    width: auto;
+    display: block;
+    margin: -95px 0;
+}
+
+/* =========================================
+   MEDIA QUERIES - MOBILE REFINEMENTS
+   ========================================= */
+@media (max-width: 768px) {
+    /* Correção da barra amarela no topo para textos longos */
+    .top-bar {
+        font-size: 0.75rem; 
+        line-height: 1.3; 
+        padding: 5px 10px; 
+        height: auto; 
+        min-height: var(--top-bar-height);
+    }
+    
+    body {
+        /* Aumentamos o padding-top para absorver a barra flexível */
+        padding-top: calc(var(--top-bar-height) + var(--header-height) + 15px);
+    }
+
+    /* Correção da logo enorme sobrepondo o título */
+    .header-logo {
+        height: 140px;
+        width: auto;
+        display: block;
+        margin: -40px auto;
+        max-width: 100%;
+        object-fit: contain;
+    }
+
+    /* Redução de textos gigantes */
+    #hero h1 { font-size: 1.45rem; }
+    #hero p { font-size: 1rem; }
+    h2 { font-size: 1.45rem !important; }
+    
+    /* Overlay Unmute */
+    .unmute-content {
+        padding: 20px 15px;
+        width: 95%;
+    }
+    .unmute-title { font-size: 1.3rem; margin-bottom: 10px; }
+    .unmute-icon { width: 50px; height: 50px; margin-bottom: 10px; }
+    .unmute-click { font-size: 1rem; }
+
+    /* Botões */
+    .btn-vsl { font-size: 1.15rem; padding: 16px 15px; }
+
+    /* Espaçamentos e containers */
+    section { padding: 45px 0; }
+    .container { padding: 0 15px; }
+
+    /* Swiper e provas sociais */
+    .carousel-card { height: 350px; }
+}
