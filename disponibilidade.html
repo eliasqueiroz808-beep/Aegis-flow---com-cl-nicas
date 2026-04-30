@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Disponibilidade - Angels Flow</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .scarcity-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #f0f7ff 0%, #ffffff 100%);
+            padding: 40px 20px;
+        }
+        
+        .scarcity-box {
+            background: #fff;
+            padding: 45px 35px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+            text-align: center;
+            max-width: 550px;
+            width: 100%;
+            border: 2px solid #ef4444; /* Borda vermelha leve para urgência */
+            animation: slideUp 0.6s ease-out;
+            position: relative;
+            margin-top: 60px; /* Spacer for header */
+        }
+
+        /* Top red bar inside box */
+        .scarcity-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: #ef4444;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .scarcity-box h1 {
+            color: #1e293b;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+        }
+
+        .scarcity-box .subheadline {
+            font-size: 1.25rem;
+            color: #dc2626;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .progress-bar-bg {
+            background: #e2e8f0;
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar-fill {
+            background: #ef4444;
+            height: 100%;
+            width: 83%;
+            border-radius: 6px;
+            position: relative;
+        }
+
+        /* Stripes effect */
+        .progress-bar-fill::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background-image: linear-gradient(
+                45deg,
+                rgba(255, 255, 255, 0.15) 25%,
+                transparent 25%,
+                transparent 50%,
+                rgba(255, 255, 255, 0.15) 50%,
+                rgba(255, 255, 255, 0.15) 75%,
+                transparent 75%,
+                transparent
+            );
+            background-size: 1rem 1rem;
+            animation: move-stripes 1s linear infinite;
+        }
+
+        @keyframes move-stripes {
+            0% { background-position: 1rem 0; }
+            100% { background-position: 0 0; }
+        }
+
+        .progress-text {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* Timer Section */
+        .timer-section {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .timer-warning {
+            font-size: 0.95rem;
+            color: #475569;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .timer-display {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #dc2626;
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+            letter-spacing: 2px;
+        }
+
+        /* Price Section */
+        .price-box {
+            margin-bottom: 25px;
+        }
+
+        .price-old {
+            color: #94a3b8;
+            text-decoration: line-through;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .price-new {
+            color: #16a34a;
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        /* CTA Button */
+        .btn-cta {
+            background-color: #16a34a;
+            color: white;
+            font-size: 1.25rem;
+            padding: 18px 24px;
+            border-radius: 12px;
+            display: inline-block;
+            font-weight: 800;
+            width: 100%;
+            box-shadow: 0 6px 20px rgba(22, 163, 74, 0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin-bottom: 16px;
+            animation: pulse-push 2s infinite;
+        }
+
+        @keyframes pulse-push {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7); }
+            50% { transform: scale(1.02); box-shadow: 0 0 0 12px rgba(22, 163, 74, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+        }
+
+        .btn-cta:hover {
+            transform: scale(1.04) translateY(-2px);
+            box-shadow: 0 10px 25px rgba(22, 163, 74, 0.45);
+            background-color: #15803d;
+            animation: none;
+        }
+
+        .btn-cta:active {
+            transform: scale(0.96) translateY(2px);
+            box-shadow: 0 2px 10px rgba(22, 163, 74, 0.3);
+        }
+
+        /* Discreet Text */
+        .discreet-text {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-weight: 500;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .scarcity-page {
+                padding-top: 100px;
+            }
+            .scarcity-box {
+                padding: 35px 20px;
+                margin-top: 20px;
+            }
+            .scarcity-box h1 {
+                font-size: 1.55rem;
+            }
+            .scarcity-box .subheadline {
+                font-size: 1.15rem;
+            }
+            .timer-display {
+                font-size: 2.4rem;
+            }
+            .btn-cta {
+                font-size: 1.15rem;
+                padding: 16px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA DE URGÊNCIA -->
+    <div class="top-bar">
+        <span class="icon-pulse">⚠️</span> Apenas <strong style="color: #dc2626; font-weight: 800;">3 clínicas</strong> da sua região serão selecionadas esta semana
+    </div>
+
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <img src="https://res.cloudinary.com/dsetxj6at/image/upload/v1776349339/Gemini_Generated_Image_99do2h99do2h99do-Photoroom_ycqn9u.png" alt="Angels Flow Logo" style="height: 250px; width: auto; display: block; margin: -95px 0;">
+            </div>
+        </div>
+    </header>
+
+    <div class="scarcity-page">
+        <div class="scarcity-box">
+            <!-- Atualização em tempo real -->
+            <div class="live-badge">
+                <div class="live-dot"></div> Atualização em tempo real
+            </div>
+            
+            <!-- Headline e Subheadline -->
+            <h1>2 clínicas acabaram de garantir a vaga nesta região.</h1>
+            <p class="subheadline">Restando apenas 1 disponível agora.</p>
+
+            <!-- Barra de Progresso -->
+            <div class="progress-container">
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill"></div>
+                </div>
+                <div class="progress-text">83% das vagas já foram preenchidas na sua região</div>
+            </div>
+
+            <!-- Timer Regressivo -->
+            <div class="timer-section">
+                <div class="timer-warning">Essa vaga pode ser preenchida a qualquer momento.<br>Tempo estimado restante:</div>
+                <div class="timer-display" id="countdown">09:12</div>
+            </div>
+
+            <!-- Ancoragem de Preço -->
+            <div class="price-box">
+                <div class="price-old">De R$ 1.500</div>
+                <div class="price-new">por apenas R$ 600</div>
+            </div>
+
+            <!-- CTA Button -->
+            <a href="https://mpago.li/11Dn2yL" class="btn-cta">
+                Aproveitar essa última vaga
+            </a>
+
+            <!-- Selo de Segurança SSL -->
+            <div class="security-seal-ssl" style="text-align: center; margin-top: 5px;">
+                <img src="https://res.cloudinary.com/dsetxj6at/image/upload/v1777490025/selo_de_certificado_ssl_seguran%C3%A7a_rqzkcg.webp" alt="Selo SSL e Segurança" style="max-width: 100%; width: 220px; height: auto; object-fit: contain; margin: 0 auto;">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Inicializa ícones Lucide
+        lucide.createIcons();
+
+        // Lógica do Timer Regressivo (09:12 = 552 segundos)
+        let totalSeconds = (9 * 60) + 12;
+        const countdownEl = document.getElementById('countdown');
+
+        function updateTimer() {
+            if (totalSeconds <= 0) {
+                countdownEl.textContent = "00:00";
+                return;
+            }
+            
+            totalSeconds--;
+            
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+            
+            const formattedMinutes = String(minutes).padStart(2, '0');
+            const formattedSeconds = String(seconds).padStart(2, '0');
+            
+            countdownEl.textContent = `${formattedMinutes}:${formattedSeconds}`;
+        }
+
+        // Atualiza a cada 1 segundo (1000 milissegundos)
+        setInterval(updateTimer, 1000);
+    </script>
+</body>
+</html>

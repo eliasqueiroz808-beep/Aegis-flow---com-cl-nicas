@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Angels Flow - Geração de Pacientes para Clínicas Odontológicas</title>
+    <meta name="description" content="Sistema simples que transforma interessados em consultas marcadas automaticamente via WhatsApp para clínicas em Anápolis.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- BARRA DE URGÊNCIA -->
+    <div class="top-bar">
+        <span class="icon-pulse">⚠️</span> Apenas <strong style="color: #dc2626; font-weight: 800;">3 clínicas</strong> da sua região serão selecionadas esta semana
+    </div>
+
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <img src="https://res.cloudinary.com/dsetxj6at/image/upload/v1776349339/Gemini_Generated_Image_99do2h99do2h99do-Photoroom_ycqn9u.png" alt="Angels Flow Logo" style="height: 250px; width: auto; display: block; margin: -95px 0;">
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section id="hero">
+            <div class="container">
+                <div class="hero-content" data-reveal>
+                    <h1>A estrutura previsível que leva clínicas odontológicas do crescimento à escala com consistência</h1>
+                    <p>Um sistema que mantém sua agenda sempre em movimento — sem depender de indicação ou de altos e baixos no fluxo de pacientes</p>
+                    <div class="video-wrapper" data-reveal id="vsl-container" style="margin-top: 40px;">
+                        <video id="vsl-video" src="https://res.cloudinary.com/dsetxj6at/video/upload/v1777408787/Criativo_da_Aegis_clinic_kaaoo0.mp4" autoplay muted playsinline loop></video>
+                        
+                        <!-- Unmute Overlay -->
+                        <div id="unmute-overlay" class="unmute-overlay">
+                            <div class="unmute-content">
+                                <span class="unmute-title">Seu vídeo já começou</span>
+                                <img src="https://res.cloudinary.com/dsetxj6at/image/upload/v1774835050/download_58_sysi3g.png" alt="Unmute" class="unmute-icon">
+                                <span class="unmute-click">Clique para ouvir</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="center-btn" data-reveal>
+                        <a href="disponibilidade.html" class="btn btn-vsl pulse-effect">
+                            ⚠️ Ver disponibilidade para minha clínica
+                        </a>
+                        <span class="subtext">Limitamos o número de clínicas por região para garantir resultados reais</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IDENTIFICAÇÃO DA DOR SECTION -->
+        <section id="dor">
+            <div class="container">
+                <h2 data-reveal>Se sua clínica está assim hoje…</h2>
+                <div class="dor-grid">
+                    <div class="dor-card" data-reveal>
+                        <i data-lucide="calendar-x"></i>
+                        <h3>Agenda inconsistente</h3>
+                    </div>
+                    <div class="dor-card" data-reveal>
+                        <i data-lucide="users"></i>
+                        <h3>Dependência de indicação</h3>
+                    </div>
+                    <div class="dor-card" data-reveal>
+                        <i data-lucide="message-circle-off"></i>
+                        <h3>Pacientes somem no WhatsApp</h3>
+                    </div>
+                    <div class="dor-card" data-reveal>
+                        <i data-lucide="search-x"></i>
+                        <h3>Muitos curiosos e poucos fechamentos</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOLUÇÃO SECTION -->
+        <section id="solucao">
+            <div class="container">
+                <div class="solucao-content" data-reveal>
+                    <h2>É assim que estamos ajudando clínicas a sair da agenda vazia:</h2>
+                    <ul class="solucao-list">
+                        <li><i data-lucide="check-circle-2"></i> Atrair pacientes qualificados</li>
+                        <li><i data-lucide="check-circle-2"></i> Filtrar interessados automaticamente</li>
+                        <li><i data-lucide="check-circle-2"></i> Converter em consultas marcadas</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMO FUNCIONA SECTION -->
+        <section id="como-funciona">
+            <div class="container">
+                <div class="passos-grid">
+                    <div class="passo-card" data-reveal>
+                        <div class="passo-numero">1</div>
+                        <i data-lucide="smartphone" class="passo-icon"></i>
+                        <p>Colocamos pessoas prontas para marcar consulta no seu WhatsApp</p>
+                    </div>
+                    <div class="passo-card" data-reveal>
+                        <div class="passo-numero">2</div>
+                        <i data-lucide="filter" class="passo-icon"></i>
+                        <p>Respondemos e filtramos automaticamente</p>
+                    </div>
+                    <div class="passo-card" data-reveal>
+                        <div class="passo-numero">3</div>
+                        <i data-lucide="calendar-check" class="passo-icon"></i>
+                        <p>Lotamos sua agenda com consultas confirmadas</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROVA SOCIAL SECTION -->
+        <section id="prova-social">
+            <div class="container" data-reveal>
+                <h2>Resultados reais de clínicas odontológicas</h2>
+                <p class="section-subtext">Esses são alguns dos resultados — por isso limitamos vagas por região</p>
+                
+                <!-- Swiper -->
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="carousel-card">
+                                <img src="https://res.cloudinary.com/dsetxj6at/image/upload/v1777424381/Inserir_um_subt%C3%ADtulo_36_w8kzoh.png" alt="Resultado 1">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="carousel-card">
+                                <img src="https://res.cloudinary.com/dsetxj6at/image/upload/v1777416312/Halito_RJ_j53njj.png" alt="Resultado 2">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="carousel-card">
+                                <img src="https://res.cloudinary.com/dsetxj6at/image/upload/v1777416213/cl%C3%ADnica_SP_u5lg41.png" alt="Resultado 3">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="carousel-card">
+                                <img src="https://res.cloudinary.com/dsetxj6at/image/upload/v1777415825/Inserir_um_subt%C3%ADtulo_31_ycdl7a.png" alt="Resultado 4">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="carousel-card">
+                                <img src="https://res.cloudinary.com/dsetxj6at/image/upload/v1777415856/Inserir_um_subt%C3%ADtulo_32_aspaue.png" alt="Resultado 5">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BENEFÍCIOS SECTION -->
+        <section id="beneficios">
+            <div class="container">
+                <div class="beneficios-grid">
+                    <div class="beneficio-item" data-reveal>
+                        <i data-lucide="trending-up"></i>
+                        <span>Mais pacientes todos os dias</span>
+                    </div>
+                    <div class="beneficio-item" data-reveal>
+                        <i data-lucide="calendar"></i>
+                        <span>Agenda previsível</span>
+                    </div>
+                    <div class="beneficio-item" data-reveal>
+                        <i data-lucide="shield-check"></i>
+                        <span>Menos dependência de convênios</span>
+                    </div>
+                    <div class="beneficio-item" data-reveal>
+                        <i data-lucide="dollar-sign"></i>
+                        <span>Mais faturamento</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO SITE -->
+        <section id="site-extra">
+            <div class="container">
+                <h2 data-reveal>Seu site pode estar te fazendo perder pacientes</h2>
+                <p data-reveal class="section-desc">Um site confuso afasta quem quer marcar consulta. Um site otimizado converte cliques em pacientes reais no seu WhatsApp.</p>
+                <div class="site-comparison" data-reveal>
+                    <div class="site-card">
+                        <div class="badge badge-bad">Antes (Comum)</div>
+                        <ul>
+                            <li><i data-lucide="x"></i> Difícil de navegar no celular</li>
+                            <li><i data-lucide="x"></i> Lento para carregar</li>
+                            <li><i data-lucide="x"></i> Sem botão claro para contato</li>
+                        </ul>
+                    </div>
+                    <div class="site-card highlight">
+                        <div class="badge badge-good">Depois (Otimizado)</div>
+                        <ul>
+                            <li><i data-lucide="check"></i> 100% focado no celular</li>
+                            <li><i data-lucide="check"></i> Ultra rápido</li>
+                            <li><i data-lucide="check"></i> Botão direto pro WhatsApp</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AUTOMAÇÃO -->
+        <section id="automacao">
+            <div class="container">
+                <i data-lucide="bot" class="section-icon" data-reveal></i>
+                <h2 data-reveal>Sistema inteligente de atendimento automático</h2>
+                <p data-reveal>Enquanto você atende seus pacientes, nosso sistema responde, filtra e organiza novos contatos automaticamente.</p>
+            </div>
+        </section>
+
+        <!-- BÔNUS -->
+        <section id="bonus">
+            <div class="container">
+                <h2 data-reveal>O que você leva (Serviços e Bônus Inclusos)</h2>
+                <div class="bonus-grid">
+                    <div class="bonus-item" data-reveal>
+                        <i data-lucide="gift"></i>
+                        <span>Estrutura pronta de captação</span>
+                    </div>
+                    <div class="bonus-item" data-reveal>
+                        <i data-lucide="gift"></i>
+                        <span>Ajustes de conversão no site</span>
+                    </div>
+                    <div class="bonus-item" data-reveal>
+                        <i data-lucide="gift"></i>
+                        <span>Sistema de atendimento automatizado</span>
+                    </div>
+                    <div class="bonus-item" data-reveal>
+                        <i data-lucide="image"></i>
+                        <span>5 criativos voltados para os serviços da clínica</span>
+                    </div>
+                    <div class="bonus-item" data-reveal>
+                        <i data-lucide="layout"></i>
+                        <span>2 páginas de vendas de alta conversão focadas nos serviços</span>
+                    </div>
+                    <div class="bonus-item" data-reveal>
+                        <i data-lucide="map-pin"></i>
+                        <span>Melhoria de posicionamento no Google Meu Negócio</span>
+                    </div>
+                </div>
+                
+                <!-- Selos de Segurança -->
+                <div class="security-seals" data-reveal style="margin-top: 60px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 30px;">
+                    <img src="https://res.cloudinary.com/dsetxj6at/image/upload/v1777489251/site_blidado_para_a_p%C3%A1gina_de_vendas_da_Aegis_hgzoki.png" alt="Site Blindado" style="width: 100%; max-width: 300px; height: auto;">
+                    <img src="https://res.cloudinary.com/dsetxj6at/image/upload/v1777489086/selos_de_seguran%C3%A7a_de_site_lvtnld.png" alt="Ambiente Seguro" style="width: 100%; max-width: 600px; height: auto;">
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Angels Flow. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
